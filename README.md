@@ -118,7 +118,6 @@
 </p>
 
 <p align="center">
-  <img src="./assets/stats.svg" alt="General Stats" />
   <img src="./assets/languages.svg" alt="Top Languages" />
 </p>
 
