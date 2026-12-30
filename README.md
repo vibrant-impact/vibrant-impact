@@ -22,15 +22,7 @@
 - **Frontend & Mobile:** React, Angular, WordPress, Android Studio, Xcode
 - **Backend & Cloud:** Node.js, MySQL, XAMPP, Vercel, AWS, Git, GitHub, Linux
 - **AI & APIs:** Gemini API, OpenAI API, Google AI Studio, REST APIs
-
-<details>
-<summary>🎨 Design & Creative Tools</summary>
-
-<br>
-
-Figma · Adobe Creative Cloud · CapCut · CreateStudio · Video Express · Artistly
-
-</details>
+- **Design & Creative Tools:** Figma, Adobe Creative Cloud, CapCut, CreateStudio, Video Express, Artistly
 
 ## 📊 My Coding Activity
 <p align="center">
