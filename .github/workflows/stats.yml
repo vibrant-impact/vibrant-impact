@@ -19,7 +19,7 @@ jobs:
           card: top-langs
           path: assets/languages.svg
           options: username=vibrant-impact&layout=compact&theme=radical&hide_border=true
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ secrets.GH_TOKEN_2035 }}
 
       - name: generateGeneralStats
         uses: readme-tools/github-readme-stats-action@v1
