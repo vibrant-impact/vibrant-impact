@@ -1,7 +1,8 @@
 name: generateStats
+
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -11,29 +12,94 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      
-      - name: generateLanguageStats
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: top-langs
-          path: assets/languages.svg
-          options: username=vibrant-impact&layout=compact&theme=radical&hide_border=true
-          token: ${{ secrets.GH_TOKEN_2035 }}
+      - uses: actions/checkout@v4
 
-      - name: generateGeneralStats
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: stats
-          path: assets/stats.svg
-          options: username=vibrant-impact&show_icons=true&theme=radical&hide_border=true
-          token: ${{ secrets.GH_TOKEN }}
-
-      - name: commitAndPush
+      - name: Generate real stats & languages SVGs
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_USER: vibrant-impact
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
           mkdir -p assets
-          git add assets/*.svg
-          git commit -m "style: apply radical dark theme to local assets" || exit 0
+          node - <<'EOF'
+          const user = process.env.GH_USER;
+          const token = process.env.GH_TOKEN;
+          const headers = {
+            Accept: "application/vnd.github+json",
+            "User-Agent": "vibrant-impact-readme-stats",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          };
+
+          async function getJson(url) {
+            const res = await fetch(url, { headers });
+            if (!res.ok) throw new Error(`${res.status} for ${url}`);
+            return res.json();
+          }
+
+          const esc = (v) =>
+            String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+          const profile = await getJson(`https://api.github.com/users/${user}`);
+          const repos = await getJson(`https://api.github.com/users/${user}/repos?per_page=100&type=owner&sort=pushed`);
+          const ownRepos = repos.filter((r) => !r.fork);
+          const totalStars = ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+          const totalForks = ownRepos.reduce((sum, r) => sum + (r.forks_count || 0), 0);
+
+          const langMap = new Map();
+          for (const repo of ownRepos.slice(0, 35)) {
+            if (!repo.languages_url) continue;
+            const langs = await getJson(repo.languages_url);
+            for (const [k, v] of Object.entries(langs)) {
+              langMap.set(k, (langMap.get(k) || 0) + v);
+            }
+          }
+
+          const topLangs = [...langMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+          const totalBytes = topLangs.reduce((s, [, b]) => s + b, 0) || 1;
+
+          const statsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="175" viewBox="0 0 460 175">
+            <rect width="460" height="175" rx="10" fill="#141321" stroke="#fe428e" stroke-opacity="0.45" />
+            <text x="24" y="38" fill="#fe428e" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">${esc(profile.name || user)}’s GitHub Stats</text>
+            <text x="24" y="78" fill="#a9fef7" font-family="system-ui, -apple-system, sans-serif" font-size="14">Public Repos: <tspan fill="#f8f8f2" font-weight="600">${profile.public_repos}</tspan></text>
+            <text x="240" y="78" fill="#a9fef7" font-family="system-ui, -apple-system, sans-serif" font-size="14">Total Stars: <tspan fill="#f8f8f2" font-weight="600">${totalStars}</tspan></text>
+            <text x="24" y="112" fill="#a9fef7" font-family="system-ui, -apple-system, sans-serif" font-size="14">Followers: <tspan fill="#f8f8f2" font-weight="600">${profile.followers}</tspan></text>
+            <text x="240" y="112" fill="#a9fef7" font-family="system-ui, -apple-system, sans-serif" font-size="14">Total Forks: <tspan fill="#f8f8f2" font-weight="600">${totalForks}</tspan></text>
+            <text x="24" y="148" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">Updated ${new Date().toISOString().slice(0, 10)}</text>
+          </svg>\n`;
+
+          const colors = ["#fe428e", "#a9fef7", "#f8d866", "#bd93f9", "#50fa7b", "#ff79c6"];
+          let y = 68;
+          const bars = topLangs.map(([lang, bytes], i) => {
+            const pct = ((bytes / totalBytes) * 100).toFixed(1);
+            const w = Math.max(8, Math.round((bytes / totalBytes) * 230));
+            const c = colors[i % colors.length];
+            const line = `
+              <text x="24" y="${y}" fill="#f8f8f2" font-family="system-ui, -apple-system, sans-serif" font-size="13">${esc(lang)} (${pct}%)</text>
+              <rect x="195" y="${y - 11}" width="${w}" height="12" rx="4" fill="${c}" />`;
+            y += 24;
+            return line;
+          }).join("");
+
+          const h = Math.max(120, 56 + topLangs.length * 24 + 16);
+          const langsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="${h}" viewBox="0 0 460 ${h}">
+            <rect width="460" height="${h}" rx="10" fill="#141321" stroke="#fe428e" stroke-opacity="0.45" />
+            <text x="24" y="36" fill="#fe428e" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">Top Languages</text>
+            ${bars}
+          </svg>\n`;
+
+          const fs = await import("node:fs/promises");
+          await fs.writeFile("assets/stats.svg", statsSvg, "utf8");
+          await fs.writeFile("assets/languages.svg", langsSvg, "utf8");
+          EOF
+
+      - name: Commit updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats.svg assets/languages.svg
+          if git diff --staged --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "chore: regenerate profile stats SVGs"
+          git pull --rebase --autostash origin main
           git push
