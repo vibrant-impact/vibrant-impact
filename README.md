@@ -25,8 +25,7 @@
 * 🏠 Based in a small town, preparing for a city internship in 2027.
 * 🌿 **Interests:** Health, Spirituality, & Human-Centric Tech.
 
-## 🔤 Languages
-
+**🔤 Languages**
 <p align="left">
   <img src="https://img.shields.io/badge/javaScript-83be41?style=for-the-badge&logo=javascript&logoColor=white" />
   <img src="https://img.shields.io/badge/html-f20f24?style=for-the-badge&logo=html&logoColor=white" />
@@ -40,8 +39,7 @@
   <img src="https://img.shields.io/badge/sql-00a1da?style=for-the-badge&logo=sql&logoColor=white" />
 </p>  
 
-## 📱 Frontend & Mobile
-
+**📱 Frontend & Mobile**
 <p align="left">
   <img src="https://img.shields.io/badge/react-f20f24?style=for-the-badge&logo=react&logoColor=white" />
   <img src="https://img.shields.io/badge/angular-00a1da?style=for-the-badge&logo=angular&logoColor=white" />
@@ -50,16 +48,14 @@
   <img src="https://img.shields.io/badge/xcode-fd872a?style=for-the-badge&logo=xcode&logoColor=white" />
 </p>
 
-## 📈 Backend & Databases
-
+**📈 Backend & Databases**
 <p align="left">
   <img src="https://img.shields.io/badge/node-00a1da?style=for-the-badge&logo=node&logoColor=white" />
   <img src="https://img.shields.io/badge/mysql-f2206f?style=for-the-badge&logo=mysql&logoColor=white" />
   <img src="https://img.shields.io/badge/xampp-ffee31?style=for-the-badge&logo=xampp&logoColor=white" />
 </p>
 
-## ☁️ Cloud & DevOps
-
+**☁️ Cloud & DevOps**
 <p align="left">
   <img src="https://img.shields.io/badge/aws-f2206f?style=for-the-badge&logo=aws&logoColor=white" />
   <img src="https://img.shields.io/badge/vercel-ffee31?style=for-the-badge&logo=vercel&logoColor=white" />
@@ -69,8 +65,7 @@
   <img src="https://img.shields.io/badge/terminal-f20f24?style=for-the-badge&logo=terminal&logoColor=white" />
 </p>
 
-## ✨ IDEs & Design
-
+**✨ IDEs & Design**
 <p align="left">
   <img src="https://img.shields.io/badge/vSCode-ffee31?style=for-the-badge&logo=visual-studio-code&logoColor=white" />
   <img src="https://img.shields.io/badge/intellij-fd872a?style=for-the-badge&logo=intellij&logoColor=white" />
@@ -79,8 +74,7 @@
   <img src="https://img.shields.io/badge/capcut-f20f24?style=for-the-badge&logo=capcut&logoColor=white" />
 </p>
 
-## ⚙️ AI Integration & APIs
-
+**⚙️ AI Integration & APIs**
 <p align="left">
   <img src="https://img.shields.io/badge/promptengineering-fd872a?style=for-the-badge&logo=prompt-engineering&logoColor=white" />
   <img src="https://img.shields.io/badge/restapis-882382?style=for-the-badge&logo=restapis&logoColor=white" />
@@ -88,16 +82,14 @@
   <img src="https://img.shields.io/badge/openaiapi-f20f24?style=for-the-badge&logo=openaiapi&logoColor=white" />
 </p>
 
-## 🤖 AI-Assisted Development
-
+**🤖 AI-Assisted Development**
 <p align="left">
   <img src="https://img.shields.io/badge/googleaistudio-882382?style=for-the-badge&logo=google-ai-studio&logoColor=white" />
   <img src="https://img.shields.io/badge/chatgpt-83be41?style=for-the-badge&logo=vchatgpt&logoColor=white" />
   <img src="https://img.shields.io/badge/gemini-f20f24?style=for-the-badge&logo=gemini&logoColor=white" />
 </p>
 
-## 🎨 AI Media & Design
-
+**🎨 AI Media & Design**
 <p align="left">
   <img src="https://img.shields.io/badge/figma-83be41?style=for-the-badge&logo=figma&logoColor=white" />
   <img src="https://img.shields.io/badge/adobe-f20f24?style=for-the-badge&logo=adobe&logoColor=white" />
@@ -105,11 +97,9 @@
   <img src="https://img.shields.io/badge/createstudio-f2206f?style=for-the-badge&logo=create-studio&logoColor=white" />
   <img src="https://img.shields.io/badge/videoexpress-ffee31?style=for-the-badge&logo=videoexpress&logoColor=white" />
   <img src="https://img.shields.io/badge/artistly-fd872a?style=for-the-badge&logo=artistly&logoColor=white" />
-
 </p>
 
-## 🌟 Core Strengths & Interests
-
+**🌟 Core Strengths & Interests**
 <p align="left">
   <img src="https://img.shields.io/badge/creativity-f20f24?style=for-the-badge&logo=creativity&logoColor=white" />
   <img src="https://img.shields.io/badge/spirituality-00a1da?style=for-the-badge&logo=canva&logoColor=white" />
